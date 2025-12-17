@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.25);
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      max-width: 420px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+      animation: pop 1.2s ease;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.15em;
+      line-height: 1.6;
+    }
+
+    .heart {
+      font-size: 3em;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .btn {
+      margin-top: 25px;
+      padding: 12px 25px;
+      background: #fff;
+      color: #ff4f81;
+      border: none;
+      border-radius: 30px;
+      font-size: 1em;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: #ffe3ec;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="heart">❤️</div>
+  <h1>Happy Birthday, My Love 🎂</h1>
+  <p id="msg">
+    Today is not just your birthday,  
+    it’s the day the world became more beautiful for me 💕  
+  </p>
+
+  <button class="btn" onclick="showLove()">Tap for Surprise 💝</button>
+
+  <p id="love" class="hidden">
+    I’m so grateful to have you in my life.  
+    May all your dreams come true ✨  
+    I love you endlessly ❤️
+  </p>
+
+  <p class="hidden" id="sign">— Yours forever 😌</p>
+</div>
+
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function showLove() {
+    document.getElementById("love").classList.remove("hidden");
+    document.getElementById("sign").classList.remove("hidden");
+    document.getElementById("music").play();
+  }
+</script>
+
+</body>
+</html>
